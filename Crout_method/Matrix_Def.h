@@ -32,19 +32,29 @@
 template<typename T> 
     struct TriDiagonal_Matrix_Univ{
         long long n; // wielkosc macierzy;
-        vector<T> diagonal(n);
-        vector<T> upper_diagonal(n-1);
-        vector<T> lower_diagonal(n-1);
+        std::vector<T> diagonal;
+        std::vector<T> upper_diagonal;
+        std::vector<T> lower_diagonal;
+
+        TriDiagonal_Matrix_Univ(long long size) 
+                : n(size), 
+                diagonal(size), 
+                upper_diagonal(size - 1), 
+                lower_diagonal(size - 1) 
+            {}
+
     }; // Optymalne przechowywanie jedynie 3 diagonali (reszta to zera);
 
 template<typename T>
     struct Symmetric_Matrix_Univ{
-        long long n; // wielkosc macierzy;
-        if(!n%2)
-            unsigned long long vec_size = (0.5*n)*(n+1); // Check czy unsigned niezbedny;
-        else
-            unsigned long long vec_size = (n)*((n+1)*0.5); // Zapewnienie wzglednej stabilnosci numerycznej;
-        vector<T> upper_triangle(vec_size);
+        long long n; 
+        std::vector<T> upper_triangle;
+
+        // Konstruktor wyliczający rozmiar bez użycia "if"
+        Symmetric_Matrix_Univ(long long size) 
+            : n(size), 
+            upper_triangle((size * (size + 1)) / 2) 
+        {}
     };
     // Sposob umieszczania kom. mac w wektorze: 
     // na k-tym idx umieszczamy element (i, j) przy czym k = i*n - (w zaleznosci czy iMOD2==0) i(i-1)/2 + (j-i);
